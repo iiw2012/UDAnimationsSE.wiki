@@ -50,29 +50,26 @@ It can be considered an example, according to which an addon with animations for
 
 | Object path                         |  Type       | Description |
 | --------------------------------------- | ----------- | ----------- |
-| `conditions`                      | Object      |  |
-| `conditions.mod`                  | String      |  |
-| `conditions.json`                 | String      |  |
-| `solo`                            | Object      |  |
-| `solo.<zad_DeviousDevice>`        | Object[]    | See **paired.<zad_DeviousDevice>** |
+| `conditions`                      | Object      | Conditions that determine whether the file should be used |
+| `conditions.mod`                  | String      | To check if game has loaded mod |
+| `conditions.json`                 | String      | To check if game folder has specified json file. Path should be relative to `SKSE\Plugins\StorageUtilData` folder |
+| `solo`                            | Object      | Object defines type of the animation: solo or paired or something else |
+| `solo.<zad_DeviousDevice>`        | Object[]    | See `paired.<zad_DeviousDevice>` |
 | `solo.horny`                      | Object[]    |  |
 | `solo.edged`                      | Object[]    |  |
 | `solo.orgasm`                     | Object[]    |  |
-| `paired`                          | Object      |  |
-| `paired.<zad_DeviousDevice>`      | Object[]    |  |
-| `paired.<zad_DeviousDevice>[].A1` | Object or Object[]    |  |
+| `paired`                          | Object      | Object defines type of the animation: solo or paired or something else |
+| `paired.<zad_DeviousDevice>`      | Object[]    | Array with struggle animations for specified device. Its name should be the same as for the in-game keyword: `zad_DeviousBoots`, `zad_DeviousArmbinder`, etc. |
+| `paired.<zad_DeviousDevice>[].A1` | Object or Object[]    | Section with the animation variant(s) for the first actor |
 | `paired.<zad_DeviousDevice>[].A1[].animation` | String or String[]    |  |
 | `paired.<zad_DeviousDevice>[].A1[].isSequence` | Boolean  |  |
 | `paired.<zad_DeviousDevice>[].A1[].reqContraints` | Integer |  |
 | `paired.<zad_DeviousDevice>[].A1[].optContraints` | Integer  |  |
-| `paired.<zad_DeviousDevice>[].A2` | Object or Object[]    |  |
-| `paired.<zad_DeviousDevice>[].A2[].animation` | String or String[]    |  |
-| `paired.<zad_DeviousDevice>[].A2[].isSequence` | Boolean  |  |
-| `paired.<zad_DeviousDevice>[].A2[].reqContraints` | Integer |  |
-| `paired.<zad_DeviousDevice>[].A2[].optContraints` | Integer  |  |
-| `paired.<zad_DeviousDevice>[].lewd` | Object or Object[]    |  |
-| `paired.<zad_DeviousDevice>[].aggressive` | Object or Object[]    |  |
-| `paired.<zad_DeviousDevice>[].forced` | Object or Object[]    |  |
+| `paired.<zad_DeviousDevice>[].A2` | Object or Object[]    | Section with the animation variant(s) for the second actor. See `paired.<zad_DeviousDevice>[].A1` for reference. If it is in the `solo` object then anything beyond `A1` is ignored. |
+| `paired.<zad_DeviousDevice>[].<...>` | Object or Object[]    | See `paired.<zad_DeviousDevice>[].A1` for reference. |
+| `paired.<zad_DeviousDevice>[].lewd` | Integer    |  |
+| `paired.<zad_DeviousDevice>[].aggressive` | Integer    |  |
+| `paired.<zad_DeviousDevice>[].forced` | Boolean |  |
 
 ## Using VBA to generate JSON
 
