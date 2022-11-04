@@ -1,0 +1,48 @@
+=== General Information ===
+This repository is an animation addon for Unforgiving Devices (see https://github.com/IHateMyKite/UnforgivingDevices).
+
+It can be considered an example, according to which an addon with animations for UD should be organized. The addon should consist of three parts:
+# Animation files:
+## Made specifically for using in UD situations.
+## Or animations from existing animation packages (eg SLAL Animation Packs), then they do not need to be included in the project.
+# FNIS benaviour file(s), which is created from existing animation files using FNIS Tools Fore Modders (SE and LE versions).
+# JSON file(s) with animations definition to use in UD.
+
+=== JSON File Format ===
+
+ {
+     "conditions": {                                                     Conditions that determine whether the file should be used
+         "mod": "<mod name>",                                            To check if game has loaded mod
+         "json": "<path to json file>"                                   To check if game folder has specified json file. Path should be relative to "SKSE\Plugins\StorageUtilData" folder
+     },
+     "paired": {                                                         Animation type
+         "zad_DeviousArmCuffs" : [                                       Animation keyword (device keyword or any other string like "horny" to define animation)
+             {
+                 "A1" : {
+                     "animation" : "<animation event>",                  Animation event
+                     "reqConstraints" : 0,                               Required constraints for the first actor (animation shouldn't be picked if actor doesn't have all required constraints)
+                     "optConstraints" : 0                                Optional constraints for the first actor (animation shouldn't be picked if actor has constraints not defined by this bit-mask)
+                 },
+                 "A2" : [                                                Array with variants
+                     {
+                         "animation" : "<animation event variant 1>",        Variant for specified actor's constraints
+                         "reqConstraints" : 256,                             Required constraints for the second actor (animation shouldn't be picked if actor doesn't have all required constraints)
+                         "optConstraints" : 0                                Optional constraints for the second actor (animation shouldn't be picked if actor has constraints not defined by this bit-mask)
+                    },
+                     {
+                         "animation" : "<animation event variant 2>",        Variant for specified actor's constraints
+                         "reqConstraints" : 512,                             Required constraints for the second actor (animation shouldn't be picked if actor doesn't have all required constraints)
+                         "optConstraints" : 0                                Optional constraints for the second actor (animation shouldn't be picked if actor has constraints not defined by this bit-mask)
+                     }
+                 ],
+                 "lewd" : 0,                                             Rate of lewdiness
+                 "aggressive" : 1,                                       Rate of aggressiveness (from akHelper towards akActor). Could be negative
+                 "forced" : true                                         First forced animation will be the only animation in result array. Used to test animation in game with forceReloadFiles = true and enableForcedFlag = true
+             },
+             ...
+         ], 
+         ...
+     }
+ }
+
+=== Using VBA to generate JSON ===
