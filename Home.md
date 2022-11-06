@@ -69,14 +69,16 @@ JSON files define the conditions by which the appropriate animation is selected 
 | `paired.<zad_DD>`      | Object[]    | Array with struggle animations for specified device. Its name should be the same as for the in-game keyword: `zad_DeviousBoots`, `zad_DeviousArmbinder`, etc. |
 | `paired.<zad_DD>[].A1` | Object or Object[]    | Section with the animation variant(s) for the first actor (the actor trying to struggle out the specified device). There can be either a single variant or an array of options that differ by actor's constraints. |
 | `paired.<zad_DD>[].A1[].animation` | String or String[]    | Animation event which is registered for the actor in this slot with specified constaints. If there is an array then it is interpreted as animation sequence. Animation sequence is played almost instantly down to the last element which stays in the loop |
-| `paired.<zad_DD>[].A1[].reqContraints` | Integer | Required constraints for the actor in this slot (animation shouldn't be picked if actor doesn't have all required constraints). Constraints is encoded by a bit-mask. |
-| `paired.<zad_DD>[].A1[].optContraints` | Integer  | Optional constraints for the actor in this slot (animation shouldn't be picked if actor has constraints not defined by this bit-mask) |
+| `paired.<zad_DD>[].A1[].reqConstraints` | Integer | Required constraints for the actor in this slot (animation shouldn't be picked if actor doesn't have all required constraints). Constraints is encoded by a bitmask. |
+| `paired.<zad_DD>[].A1[].optConstraints` | Integer  | Optional constraints for the actor in this slot (animation shouldn't be picked if actor has constraints not defined by this bitmask) |
 | `paired.<zad_DD>[].A2` | Object or Object[]    | Section with the animation variant(s) for the second actor (the actor helping the first actor to struggle the specified device). See `paired.<zad_DeviousDevice>[].A1` for reference. If it is in the `solo` object then anything beyond `A1` is ignored. |
 | `paired.<zad_DD>[].<...>` |   | See `paired.<zad_DD>[].A1` for reference. |
 | `paired.<zad_DD>[].lewd` | Integer    | Rate of lewdiness. Currently not in use. |
 | `paired.<zad_DD>[].aggressive` | Integer    | Rate of aggressiveness (from the second actor towards the first). Could be negative. Currently not in use.  |
 | `paired.<zad_DD>[].forced` | Boolean | Flag for forced inclusion of animation in the list of suitable when filtering. |
 | `paired.<zad_DD>[].isSequence` | Boolean  | A flag that helps recognize the animation sequence. Should be `true` if there is an array in the `paired.<zad_DD>[].A#[].animation` |
+
+#### Actor's Constraint Bitmask
 
 ## Using VBA to generate JSON
 
