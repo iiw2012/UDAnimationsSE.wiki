@@ -57,8 +57,8 @@ JSON files define the conditions by which the appropriate animation is selected 
 | `conditions.mod`                  | String      | To check if game has loaded mod |
 | `conditions.json`                 | String      | To check if game folder has specified json file. Path should be relative to `SKSE\Plugins\StorageUtilData` folder |
 | `solo`                            | Object      | Object name defines the type of the containing animations: solo or paired or something else  |
-| `solo.<zad_DD>`        | Object[]    | Array with definitions of struggle animations for specified device. Its name should be the same as for the in-game keyword: `zad_DeviousBoots`, `zad_DeviousArmbinder`, etc. |
-| `solo.<zad_DD>.<...>`  |             | See `paired.<zad_DD>` for reference. |
+| `solo.<zad_DD>`                   | Object[]    | Array with definitions of struggle animations for specified device. Its name should be the same as for the in-game keyword: `zad_DeviousBoots`, `zad_DeviousArmbinder`, etc. |
+| `solo.<zad_DD>[].A1`              | Object      | Section with the animation for the actor. See `paired.<zad_DD>[].A1[]` for reference |
 | `solo.horny`                      | Object[]    | Array with definitions of horny animations used by UD and DD in suitable situations |
 | `solo.horny.<...>`                |             | See `paired.<zad_DD>` for reference. |
 | `solo.edged`                      | Object[]    | Array with definitions of edged animations used by UD and DD in suitable situations |
@@ -66,8 +66,8 @@ JSON files define the conditions by which the appropriate animation is selected 
 | `solo.orgasm`                     | Object[]    | Array with definitions of orgasm animations used by UD and DD in suitable situations |
 | `solo.orgasm.<...>`               |             | See `paired.<zad_DD>` for reference. |
 | `paired`                          | Object      | Object name defines the type of the containing animations: solo or paired or something else |
-| `paired.<zad_DD>`      | Object[]    | Array with struggle animations for specified device. Its name should be the same as for the in-game keyword: `zad_DeviousBoots`, `zad_DeviousArmbinder`, etc. |
-| `paired.<zad_DD>[].A1` | Object or Object[]    | Section with the animation variant(s) for the first actor (the actor trying to struggle out the specified device). There can be either a single variant or an array of options that differ by actor's constraints. |
+| `paired.<zad_DD>`                 | Object[]    | Array with struggle animations for specified device. Its name should be the same as for the in-game keyword: `zad_DeviousBoots`, `zad_DeviousArmbinder`, etc. |
+| `paired.<zad_DD>[].A1`            | Object or Object[]    | Section with the animation variant(s) for the first actor (the actor trying to struggle out the specified device). There can be either a single variant or an array of options that differ by actor's constraints. |
 | `paired.<zad_DD>[].A1[].animation` | String or String[]    | Animation event which is registered for the actor in this slot with specified constaints. If there is an array then it is interpreted as animation sequence. Animation sequence is played almost instantly down to the last element which stays in the loop |
 | `paired.<zad_DD>[].A1[].reqConstraints` | Integer | Required constraints for the actor in this slot (animation shouldn't be picked if actor doesn't have all required constraints). Constraints is encoded by a bitmask. |
 | `paired.<zad_DD>[].A1[].optConstraints` | Integer  | Optional constraints for the actor in this slot (animation shouldn't be picked if actor has constraints not defined by this bitmask) |
