@@ -1,12 +1,12 @@
 ## General Information
 This repository is an animation addon for Unforgiving Devices (see https://github.com/IHateMyKite/UnforgivingDevices).
 
-It can be considered an example, according to which an addon with animations for UD should be organized. The addon should consist of three parts:
+It can be considered as an example, according to which an addon with animations for UD should be organized. The addon should consist of three parts:
 1. Animation files:
    1. Made specifically for using in UD situations.
    1. Or animations from existing animation packages (eg SLAL Animation Packs), then they do not need to be included in the project.
-1. FNIS benaviour file(s), which is created from existing animation files using FNIS Tools Fore Modders (SE and LE versions).
-1. JSON file(s) with animations definition to use in UD.
+1. FNIS benaviour file(s), which is created from existing animation files using FNIS Tools For Modders (SE and LE versions).
+1. JSON file(s) with animation definitions to use in UD.
 
 ## JSON File Format
 JSON files define the conditions by which the appropriate animation is selected for a particular situation for actors with certain restrictions. These files must be saved in **UTF-8 w/o BOM** and placed in `<DATA>\SKSE\Plugins\StorageUtilData\UD\Animations\` folder.
