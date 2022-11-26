@@ -55,7 +55,7 @@ JSON files define the conditions by which the appropriate animation is selected 
 | --------------------------------------- | ----------- | ----------- |
 | `conditions`                      | Object      | Conditions that determine whether the file should be used |
 | `conditions.mod`                  | String      | To check if game has loaded mod |
-| `conditions.json`                 | String      | To check if game folder has specified json file. Path should be relative to `SKSE\Plugins\StorageUtilData` folder |
+| `conditions.json`                 | String      | To check if game folder has specified json file. Path should be relative to `SKSE\Plugins\StorageUtilData` folder. For example `..\\..\\..\\SLAnims\\json\\Babo Human.json` |
 | `solo`                            | Object      | Object name defines the type of the containing animations: solo or paired or something else  |
 | `solo.<zad_DD>`                   | Object[]    | Array with definitions of struggle animations for specified device. Its name should be the same as for the in-game keyword: `zad_DeviousBoots`, `zad_DeviousArmbinder`, etc. |
 | `solo.<zad_DD>[].A1`              | Object      | Section with the animation for the actor. See `paired.<zad_DD>[].A1[]` for reference |
