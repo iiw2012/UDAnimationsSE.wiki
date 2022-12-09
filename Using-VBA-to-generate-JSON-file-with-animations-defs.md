@@ -30,7 +30,7 @@ Let's look at the 1st line in the example. It defines the animation that will be
 
 ### How to define animation with variants
 
-An example how to define pair animations with variants. Animation variants are sets of animations in one position, featuring different sets of heavy bondage. All options for different actors must be pairwise compatible with each other in any combination.
+An example how to define pair animations with variants. Animation variants are sets of animations in one position, featuring different sets of heavy bondage. All variants for different actors must be pairwise compatible with each other in any combination.
 
 ![image](https://user-images.githubusercontent.com/110040088/202887669-e99afd5d-b022-40b6-bb6b-a0934f839577.png)
 1. Event names of animation variants for the first actor.
