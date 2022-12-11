@@ -22,24 +22,24 @@ JSON files define the conditions by which the appropriate animation is selected 
          "zad_DeviousArmCuffs" : [                                       Animation keyword (device keyword or any other string like "horny" to define animation)
              {
                  "A1" : {
-                     "animation" : "<animation event>",                  Animation event
-                     "reqConstraints" : 0,                               Required constraints for the first actor (animation shouldn't be picked if actor doesn't have all required constraints)
-                     "optConstraints" : 0                                Optional constraints for the first actor (animation shouldn't be picked if actor has constraints not defined by this bit-mask)
+                     "anim" : "<animation event>",                       Animation event
+                     "req" : 0,                                          Required constraints for the first actor (animation shouldn't be picked if actor doesn't have all required constraints)
+                     "opt" : 0                                           Optional constraints for the first actor (animation shouldn't be picked if actor has constraints not defined by this bit-mask)
                  },
                  "A2" : [                                                Array with variants
                      {
-                         "animation" : "<animation event variant 1>",        Variant for specified actor's constraints
-                         "reqConstraints" : 256,                             Required constraints for the second actor (animation shouldn't be picked if actor doesn't have all required constraints)
-                         "optConstraints" : 0                                Optional constraints for the second actor (animation shouldn't be picked if actor has constraints not defined by this bit-mask)
+                         "anim" : "<animation event variant 1>",        Variant for specified actor's constraints
+                         "req" : 256,                                   Required constraints for the second actor (animation shouldn't be picked if actor doesn't have all required constraints)
+                         "opt" : 0                                      Optional constraints for the second actor (animation shouldn't be picked if actor has constraints not defined by this bit-mask)
                     },
                      {
-                         "animation" : "<animation event variant 2>",        Variant for specified actor's constraints
-                         "reqConstraints" : 512,                             Required constraints for the second actor (animation shouldn't be picked if actor doesn't have all required constraints)
-                         "optConstraints" : 0                                Optional constraints for the second actor (animation shouldn't be picked if actor has constraints not defined by this bit-mask)
+                         "anim" : "<animation event variant 2>",        Variant for specified actor's constraints
+                         "req" : 512,                                   Required constraints for the second actor (animation shouldn't be picked if actor doesn't have all required constraints)
+                         "opt" : 0                                      Optional constraints for the second actor (animation shouldn't be picked if actor has constraints not defined by this bit-mask)
                      }
                  ],
                  "lewd" : 0,                                             Rate of lewdiness
-                 "aggressive" : 1,                                       Rate of aggressiveness (from akHelper towards akActor). Could be negative
+                 "aggr" : 1,                                             Rate of aggressiveness (from akHelper towards akActor). Could be negative
                  "forced" : true                                         First forced animation will be the only animation in result array. Used to test animation in game with forceReloadFiles = true and enableForcedFlag = true
              },
              ...
@@ -51,8 +51,8 @@ JSON files define the conditions by which the appropriate animation is selected 
 
 ### Descriptions of Objects
 
-| Object path                         |  Type       | Description |
-| --------------------------------------- | ----------- | ----------- |
+| Object path                       |  Type       | Description |
+| --------------------------------- | ----------- | ----------- |
 | `conditions`                      | Object      | Conditions that determine whether the file should be used |
 | `conditions.mod`                  | String      | To check if game has loaded mod |
 | `conditions.json`                 | String      | To check if game folder has specified json file. Path should be relative to `SKSE\Plugins\StorageUtilData` folder. For example `..\\..\\..\\SLAnims\\json\\Babo Human.json` |
@@ -68,17 +68,30 @@ JSON files define the conditions by which the appropriate animation is selected 
 | `paired`                          | Object      | Object name defines the type of the containing animations: solo or paired or something else |
 | `paired.<zad_DD>`                 | Object[]    | Array with struggle animations for specified device. Its name should be the same as for the in-game keyword: `zad_DeviousBoots`, `zad_DeviousArmbinder`, etc. |
 | `paired.<zad_DD>[].A1`            | Object or Object[]    | Section with the animation variant(s) for the first actor (the actor trying to struggle out the specified device). There can be either a single variant or an array of options that differ by actor's constraints. |
-| `paired.<zad_DD>[].A1[].animation` | String or String[]    | Animation event which is registered for the actor in this slot with specified constaints. If there is an array then it is interpreted as animation sequence. Animation sequence is played almost instantly down to the last element which stays in the loop |
-| `paired.<zad_DD>[].A1[].reqConstraints` | Integer | Required constraints for the actor in this slot (animation shouldn't be picked if actor doesn't have all required constraints). Constraints are encoded with a bitmask. |
-| `paired.<zad_DD>[].A1[].optConstraints` | Integer  | Optional constraints for the actor in this slot (animation shouldn't be picked if actor has constraints that is not defined by specified bitmask) |
+| `paired.<zad_DD>[].A1[].anim` | String or String[]    | Animation event which is registered for the actor in this slot with specified constaints. If there is an array then it is interpreted as animation sequence. Animation sequence is played almost instantly down to the last element which stays in the loop |
+| `paired.<zad_DD>[].A1[].req` | Integer | Required constraints for the actor in this slot (animation shouldn't be picked if actor doesn't have all required constraints). Constraints are encoded with a bitmask. |
+| `paired.<zad_DD>[].A1[].opt` | Integer  | Optional constraints for the actor in this slot (animation shouldn't be picked if actor has constraints that is not defined by specified bitmask) |
 | `paired.<zad_DD>[].A2` | Object or Object[]    | Section with the animation variant(s) for the second actor (the actor helping the first actor to struggle the specified device). See `paired.<zad_DeviousDevice>[].A1` for reference. If it is in the `solo` object then anything beyond `A1` is ignored. |
 | `paired.<zad_DD>[].<...>` |   | See `paired.<zad_DD>[].A1` for reference. |
 | `paired.<zad_DD>[].lewd` | Integer    | Rate of lewdiness. Currently not in use. |
-| `paired.<zad_DD>[].aggressive` | Integer    | Rate of aggressiveness (from the second actor towards the first). Could be negative. Currently not in use.  |
+| `paired.<zad_DD>[].aggr` | Integer    | Rate of aggressiveness (from the second actor towards the first). Could be negative. Currently not in use.  |
 | `paired.<zad_DD>[].forced` | Boolean | Flag for forced inclusion of animation in the list of suitable when filtering. |
-| `paired.<zad_DD>[].isSequence` | Boolean  | A flag that helps recognize the animation sequence. Should be `true` if there is an array in the `paired.<zad_DD>[].A#[].animation` |
 
 #### Actor's Constraint Bitmask
+
+| Bit |  Keyword(s)                                                         |
+| --- | ------------------------------------------------------------------- |
+| 0   | `zad_DeviousHobbleSkirt`                                              | 
+| 1   | `zad_DeviousAnkleShackles` or `zad_DeviousHobbleSkirtRelaxed`           |
+| 2   | `zad_DeviousYoke` |
+| 3   | `zad_DeviousCuffsFront` |
+| 4   | `zad_DeviousArmbinder` |
+| 5   | `zad_DeviousArmbinderElbow` |
+| 6   | `zad_DeviousPetSuit` |
+| 7   | `zad_DeviousElbowTie` |
+| 8   | `zad_DeviousBondageMittens` |
+| 9   | `zad_DeviousStraitJacket` |
+| 10  | `zad_DeviousYokeBB` |
 
 ## Using VBA to generate JSON
 
