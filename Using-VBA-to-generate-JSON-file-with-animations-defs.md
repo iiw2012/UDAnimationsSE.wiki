@@ -1,3 +1,24 @@
+## General File Info
+### FNIS File
+File should not contain spaces in its name
+
+### JSON file
+File should be encoded in **UTF-8 wihtout BOM**
+
+## How to create file from spreadsheet
+
+The file is divided into two sheets for paired and solo animations. The row on each sheet is an animation event mapped to different devices or situations.
+To generate a JSON or FNIS file for the selected animations, you need to:
+- add rows and describe animation events as shown in the examples below.
+- select multiple rows with defined animations.
+- if JSON should be loaded with a condition, then the first row in selection should define it.
+  - condition on loaded mod in game.
+   ![JSON load condition1](https://user-images.githubusercontent.com/110040088/209466242-ace9fd6a-8d4f-44ba-adb5-1606b49f5f7b.png)
+  - condition on loaded SLAL Pack in game.
+   ![JSON load condition2](https://user-images.githubusercontent.com/110040088/209466246-e2fb9986-0ad4-422f-8da2-7040e1094ab9.png)
+- click the "Generate JSON" or "Generate FNIS" button.
+- save file to the desired location.
+
 ### How to define existing animations from SLAL Pack
 An example how to define existing animations from SLAL Pack to use in UD struggling.
 
