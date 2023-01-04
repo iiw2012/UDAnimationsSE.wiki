@@ -1,6 +1,6 @@
 ### Animation Naming Convention
 
-```<mod>_<global_type>_<animation_type>_<animation_name>_[[V<variant_num>]_A<actor_num>][_<actor_constraints>]```
+```<mod>_<global_type>_<animation_type>_<animation_name>_[[V<variant_num>]_A<actor_num>[<actor_pose>]][_<actor_constraints>]```
 
 #### global_type
 * Solo
@@ -20,9 +20,12 @@ Any number
 
 Animation with the same variant number with given name and different actor should be pairwise compatible.
 
+#### actor_pose
+Modification of the actor's pose. For example, actor could place hands on hips or chest of its partner while the whole motion are the same.
+
 #### actor_constraints
 Should contain letters:
-* A - Armbinder
+* A - Armbinder (Straitjacket)
 * B - BB Yoke
 * E - Elbowbinder
 * F - Front Cuffs
