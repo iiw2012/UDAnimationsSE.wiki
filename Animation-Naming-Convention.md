@@ -26,9 +26,12 @@ Should contain letters:
 * B - BB Yoke
 * E - Elbowbinder
 * F - Front Cuffs
+* P - Petsuit
 * T - Elbow Tie
 * Y - Yoke
 * H - Hobble Skirt
+
+Since straitjackets replace arms on model it's ok to use armbinder animation variant with them.
 
 #### Examples
 ```UD_Solo_Struggle_Hobble01_AH```
