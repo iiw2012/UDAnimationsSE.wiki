@@ -98,3 +98,5 @@ JSON files define the conditions by which the appropriate animation is selected 
 
 Due to the cumbersome file syntax, it is difficult to format them manually. To facilitate this task, an Excel file has been created with VBA functions that export a table content to JSON (see https://github.com/iiw2012/UDAnimationsSE/blob/main/docs/UD_Anim_Custom.xls).
 
+Brief examples how to use it see there: https://github.com/iiw2012/UDAnimationsSE/wiki/Using-VBA-to-generate-JSON-file-with-animations-defs
+
